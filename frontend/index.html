@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interview Prep Platform</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-content">
+                <img src="BuckyBadger.svg" alt="Bucky Badger Logo" class="logo">
+                <div class="header-text">
+                    <h1>Bucky's Preparation Platform</h1>
+                    <p class="subtitle">Practice with AI-generated interview questions tailored to your resume and job description</p>
+                </div>
+            </div>
+        </header>
+
+        <!-- Step 1: Input Resume and Job Description -->
+        <div id="inputSection" class="section">
+            <h2>Step 1: Enter Your Information</h2>
+            <div class="form-group">
+                <label for="resume">Your Resume</label>
+
+                <!-- File Upload Area -->
+                <div class="file-upload-area" id="fileUploadArea">
+                    <input type="file" id="resumeFile" class="file-input" accept=".txt,.pdf,.doc,.docx">
+                    <div class="upload-icon">📄</div>
+                    <p><strong>Drop your resume here</strong></p>
+                    <p>or click to browse</p>
+                    <p style="font-size: 0.85rem; color: #888;">Supports: TXT, PDF, DOC, DOCX</p>
+                    <div id="fileName" class="file-name hidden"></div>
+                </div>
+                <!-- Hidden textarea for storing resume content -->
+                <textarea id="resume" style="display: none;"></textarea>
+            </div>
+            <div class="form-group">
+                <label for="jobDescription">Job Description</label>
+                <textarea id="jobDescription" rows="10" placeholder="Paste the job description here..."></textarea>
+            </div>
+            <div class="form-group">
+                <label for="numQuestions">Number of Questions</label>
+                <select id="numQuestions">
+                    <option value="3">3 Questions</option>
+                    <option value="5" selected>5 Questions</option>
+                    <option value="7">7 Questions</option>
+                    <option value="10">10 Questions</option>
+                </select>
+            </div>
+            <div class="button-group">
+                <button id="startBtn" class="btn btn-primary">Generate Interview Questions</button>
+                <button id="startVideoBtn" class="btn btn-video">🎥 Start Video Interview</button>
+            </div>
+            <div id="loadingMessage" class="loading hidden">
+                <div class="spinner"></div>
+                <p>Generating personalized interview questions...</p>
+            </div>
+            <div id="videoLoadingMessage" class="loading hidden">
+                <div class="spinner"></div>
+                <p>Initializing video interview...</p>
+            </div>
+        </div>
+
+        <!-- Step 2: Answer Questions -->
+        <div id="interviewSection" class="section hidden">
+            <h2>Step 2: Answer the Questions</h2>
+            <div class="progress-bar">
+                <div id="progressFill" class="progress-fill"></div>
+            </div>
+            <p class="progress-text">Question <span id="currentQuestion">1</span> of <span id="totalQuestions">5</span></p>
+
+            <div id="questionContainer" class="question-container">
+                <div class="question-category" id="questionCategory"></div>
+                <h3 id="questionText"></h3>
+                <textarea id="answerInput" rows="8" placeholder="Type your answer here..."></textarea>
+                <div class="button-group">
+                    <button id="prevBtn" class="btn btn-secondary" disabled>Previous</button>
+                    <button id="nextBtn" class="btn btn-primary">Save & Next</button>
+                    <button id="submitBtn" class="btn btn-success hidden">Submit Interview</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Step 3: Results -->
+        <div id="resultsSection" class="section hidden">
+            <h2>Interview Results</h2>
+            <div class="results-container">
+                <div class="score-display">
+                    <div class="score-circle">
+                        <span id="scoreValue">0</span>
+                        <span class="score-label">/100</span>
+                    </div>
+                </div>
+
+                <div class="feedback-section">
+                    <h3>Overall Feedback</h3>
+                    <p id="overallFeedback"></p>
+                </div>
+
+                <div class="feedback-section">
+                    <h3>Strengths</h3>
+                    <ul id="strengthsList"></ul>
+                </div>
+
+                <div class="feedback-section">
+                    <h3>Areas for Improvement</h3>
+                    <ul id="improvementsList"></ul>
+                </div>
+
+                <div class="feedback-section">
+                    <h3>Question-by-Question Feedback</h3>
+                    <div id="questionFeedback"></div>
+                </div>
+
+                <button id="restartBtn" class="btn btn-primary">Start New Interview</button>
+            </div>
+        </div>
+
+        <!-- Video Interview Section -->
+        <div id="videoInterviewSection" class="section hidden">
+            <h2>Video Interview</h2>
+            <div class="video-container">
+                <div id="videoFrame"></div>
+                <div class="video-controls">
+                    <button id="endVideoBtn" class="btn btn-secondary">End Interview</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="errorMessage" class="error hidden"></div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
